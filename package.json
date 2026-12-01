@@ -376,6 +376,9 @@
       "@tanstack/react-query": "5.90.21",
       "@tanstack/query-core": "5.83.0"
     },
+    "ignoredBuiltDependencies": [
+      "onnxruntime-node"
+    ],
     "onlyBuiltDependencies": [
       "@clerk/shared",
       "@tsparticles/engine",
@@ -391,7 +394,6 @@
       "geckodriver",
       "isolated-vm",
       "msw",
-      "onnxruntime-node",
       "protobufjs",
       "puppeteer",
       "sharp",
@@ -411,7 +413,6 @@
     "esbuild",
     "geckodriver",
     "isolated-vm",
-    "onnxruntime-node",
     "prisma",
     "protobufjs",
     "sharp",
