@@ -257,7 +257,6 @@
     "sharp",
     "esbuild",
     "@clerk/shared",
-    "onnxruntime-node",
   ],
   "overrides": {
     "@auth/core": "^0.41.3",
