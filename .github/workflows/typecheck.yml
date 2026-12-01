@@ -36,7 +36,11 @@ jobs:
         with:
           node-version: "22"
 
+      # onnxruntime-node's postinstall fetches CUDA binaries on linux/x64, and
+      # that download 404s. A type check needs no GPU runtime, so skip it.
       - name: Install dependencies
+        env:
+          ONNXRUNTIME_NODE_INSTALL_CUDA: skip
         run: bun install --frozen-lockfile
 
       # next-env.d.ts and .next/types are gitignored; without them tsc can't
