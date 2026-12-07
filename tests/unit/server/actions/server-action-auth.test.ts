@@ -178,11 +178,9 @@ const PUBLIC_BY_DESIGN: Record<string, string> = {
   // callers. Each writes to one place and returns nothing readable, so the
   // exposure is spam volume, not data.
   "src/server/actions/contact.ts::submitContactForm":
-    "public contact form; emails support and returns no data",
+    "public contact form; sends through mail.lacy.sh (LAC-9922) and returns no data",
   "src/server/actions/feedback-actions.ts::submitFeedback":
     "public feedback widget; write-only into the feedback table",
-  "src/server/actions/subscribe.ts::addContactToAudience":
-    "public newsletter opt-in; write-only into the Resend audience",
 
   // Public widgets on marketing pages in this fork. Anonymous visitors are
   // the intended callers; both are write-only and return no readable data,
@@ -200,8 +198,6 @@ const PUBLIC_BY_DESIGN: Record<string, string> = {
 const IDENTITY_PARAM_ALLOWLIST: Record<string, string> = {
   "src/app/(app)/(admin)/admin/github/actions.ts::revokeGitHubAccessAction::userId":
     "admin acting on another user; the action checks isAdmin() on the session first",
-  "src/server/actions/subscribe.ts::addContactToAudience::email":
-    "the subscriber's own address is the payload of a public opt-in form, not an identity claim",
   "src/server/actions/contact.ts::submitContactForm::formData":
     "FormData from a public form; no identity is read out of it",
   "src/server/actions/resend-actions.ts::addAudienceUser::email":
